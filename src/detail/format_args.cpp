@@ -279,7 +279,9 @@ parse(format_parse_context& ctx)
     // 0
     if (*it == '0')
     {
-        zeros = *it++;
+		// fix warning C4800: Implicit conversion from 'const char' to bool. Possible information loss; consider using explicit cast or comparison to 0 to avoid this warning
+		zeros = true;
+		++it;
     }
 
     // width
